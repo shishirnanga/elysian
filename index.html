@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Elysian — Apply</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Montserrat:wght@200;300;400&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --cream: #FAF6EF;
+    --gold: #A67C45;
+    --gold-light: #C9A96E;
+    --dark: #2C2418;
+  }
+  html { font-size: 18px; }
+  body {
+    background: var(--cream);
+    color: var(--dark);
+    font-family: 'Montserrat', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 72px 40px 120px;
+  }
+  .container { width: 100%; max-width: 680px; }
+  .header { text-align: center; margin-bottom: 64px; }
+  .header svg { display: block; margin: 0 auto 26px; }
+  .brand-name {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 300;
+    font-size: 13px;
+    letter-spacing: 0.65em;
+    color: var(--gold);
+    margin-bottom: 18px;
+  }
+  .divider {
+    width: 40px; height: 0.5px;
+    background: var(--gold); opacity: 0.35;
+    margin: 0 auto 36px;
+  }
+  .headline {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300; font-size: 32px;
+    color: var(--dark); line-height: 1.45; margin-bottom: 10px;
+  }
+  .subline {
+    font-size: 10px; letter-spacing: 0.3em;
+    color: var(--gold); opacity: 0.6; text-transform: uppercase;
+  }
+  .form { margin-top: 56px; }
+  .field { margin-bottom: 44px; }
+  .field label {
+    display: block;
+    font-size: 10px; font-weight: 400;
+    letter-spacing: 0.32em; color: var(--gold);
+    text-transform: uppercase; margin-bottom: 12px;
+  }
+  .field input,
+  .field textarea,
+  .field select {
+    width: 100%; background: transparent;
+    border: none; border-bottom: 0.5px solid var(--gold-light);
+    border-radius: 0; padding: 12px 0;
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 400; font-size: 21px;
+    color: var(--dark); outline: none;
+    transition: border-color 0.25s; -webkit-appearance: none;
+  }
+  .field input::placeholder, .field textarea::placeholder {
+    color: var(--gold-light); opacity: 0.5;
+  }
+  .field input:focus, .field textarea:focus, .field select:focus {
+    border-bottom-color: var(--gold);
+  }
+  .field textarea { resize: none; height: 90px; line-height: 1.6; }
+  .select-wrap { position: relative; }
+  .select-wrap::after {
+    content: ''; position: absolute;
+    right: 6px; top: 16px; width: 8px; height: 8px;
+    border-right: 0.5px solid var(--gold);
+    border-bottom: 0.5px solid var(--gold);
+    transform: rotate(45deg); pointer-events: none;
+  }
+  .field select option { background: var(--cream); color: var(--dark); }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; }
+  .submit-btn {
+    display: block; width: 100%; margin-top: 60px; padding: 20px 0;
+    background: transparent; border: 0.5px solid var(--gold);
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 300; font-size: 11px; letter-spacing: 0.5em;
+    color: var(--gold); text-transform: uppercase; cursor: pointer;
+    transition: background 0.25s, color 0.25s;
+  }
+  .submit-btn:hover { background: var(--gold); color: var(--cream); }
+  .submit-btn:disabled { opacity: 0.5; cursor: default; }
+  .form-note {
+    text-align: center; margin-top: 20px;
+    font-size: 10px; letter-spacing: 0.2em;
+    color: var(--gold); opacity: 0.4;
+  }
+  .success { display: none; text-align: center; padding: 100px 0; }
+  .success svg { display: block; margin: 0 auto 36px; }
+  .success-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300; font-size: 28px;
+    color: var(--dark); margin-bottom: 16px; line-height: 1.5;
+  }
+  .success-sub {
+    font-size: 10px; letter-spacing: 0.28em;
+    color: var(--gold); opacity: 0.55; text-transform: uppercase;
+  }
+  @media (max-width: 600px) {
+    body { padding: 48px 24px 80px; }
+    .row { grid-template-columns: 1fr; gap: 0; }
+    .headline { font-size: 26px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="header">
+    <svg width="90" height="112" viewBox="0 0 160 200" xmlns="http://www.w3.org/2000/svg">
+      <line x1="80" y1="168" x2="-12" y2="48" stroke="#A67C45" stroke-width="1" opacity="0.4"/>
+      <line x1="80" y1="168" x2="172" y2="48" stroke="#A67C45" stroke-width="1" opacity="0.4"/>
+      <ellipse cx="62" cy="136" rx="18" ry="10" transform="rotate(-28 62 136)" fill="#A67C45" opacity="0.18" stroke="#A67C45" stroke-width="1.6"/>
+      <ellipse cx="42" cy="108" rx="18" ry="10" transform="rotate(-48 42 108)" fill="#A67C45" opacity="0.18" stroke="#A67C45" stroke-width="1.6"/>
+      <ellipse cx="26" cy="76" rx="17" ry="9.5" transform="rotate(-63 26 76)" fill="#A67C45" opacity="0.18" stroke="#A67C45" stroke-width="1.6"/>
+      <ellipse cx="16" cy="44" rx="16" ry="9" transform="rotate(-76 16 44)" fill="#A67C45" opacity="0.18" stroke="#A67C45" stroke-width="1.6"/>
+      <ellipse cx="10" cy="16" rx="14" ry="8" transform="rotate(-87 10 16)" fill="#A67C45" opacity="0.18" stroke="#A67C45" stroke-width="1.6"/>
+      <ellipse cx="98" cy="136" rx="18" ry="10" transform="rotate(28 98 136)" fill="#A67C45" opacity="0.18" stroke="#A67C45" stroke-width="1.6"/>
+      <ellipse cx="118" cy="108" rx="18" ry="10" transform="rotate(48 118 108)" fill="#A67C45" opacity="0.18" stroke="#A67C45" stroke-width="1.6"/>
+      <ellipse cx="134" cy="76" rx="17" ry="9.5" transform="rotate(63 134 76)" fill="#A67C45" opacity="0.18" stroke="#A67C45" stroke-width="1.6"/>
+      <ellipse cx="144" cy="44" rx="16" ry="9" transform="rotate(76 144 44)" fill="#A67C45" opacity="0.18" stroke="#A67C45" stroke-width="1.6"/>
+      <ellipse cx="150" cy="16" rx="14" ry="8" transform="rotate(87 150 16)" fill="#A67C45" opacity="0.18" stroke="#A67C45" stroke-width="1.6"/>
+      <path d="M68,174 Q80,186 92,174" fill="none" stroke="#A67C45" stroke-width="1.6"/>
+      <line x1="71" y1="180" x2="63" y2="194" stroke="#A67C45" stroke-width="1.2"/>
+      <line x1="89" y1="180" x2="97" y2="194" stroke="#A67C45" stroke-width="1.2"/>
+    </svg>
+    <p class="brand-name">ELYSIAN</p>
+    <div class="divider"></div>
+    <p class="headline">an invitation to the finer things.</p>
+    <p class="subline">membership is by application only</p>
+  </div>
+
+  <div id="form-view">
+    <form class="form" id="elysian-form" onsubmit="handleSubmit(event)">
+
+      <div class="field">
+        <label for="name">Full name</label>
+        <input type="text" id="name" name="name" placeholder="Your name" required/>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label for="age">Age</label>
+          <input type="number" id="age" name="age" placeholder="—" min="18" max="45" required/>
+        </div>
+        <div class="field">
+          <label for="city">City</label>
+          <input type="text" id="city" name="city" placeholder="e.g. Washington, DC" required/>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="work">What do you do?</label>
+        <input type="text" id="work" name="work" placeholder="Your profession or pursuit" required/>
+      </div>
+
+      <div class="field">
+        <label for="building">What are you building?</label>
+        <textarea id="building" name="building" placeholder="A business, a life, a vision — tell us." required></textarea>
+      </div>
+
+      <div class="field">
+        <label for="saturday">Describe your ideal Saturday</label>
+        <textarea id="saturday" name="saturday" placeholder="We want to know how you live." required></textarea>
+      </div>
+
+      <div class="field">
+        <label for="referral">How did you hear about Elysian?</label>
+        <div class="select-wrap">
+          <select id="referral" name="referral" required>
+            <option value="" disabled selected>— select —</option>
+            <option value="member">A member referred me</option>
+            <option value="instagram">Instagram</option>
+            <option value="word-of-mouth">Word of mouth</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="instagram">Instagram handle</label>
+        <input type="text" id="instagram" name="instagram" placeholder="@"/>
+      </div>
+
+      <button type="submit" class="submit-btn" id="submit-btn">Submit application</button>
+      <p class="form-note">we review every application personally</p>
+
+    </form>
+  </div>
+
+  <div class="success" id="success-view">
+    <svg width="70" height="88" viewBox="0 0 160 200" xmlns="http://www.w3.org/2000/svg">
+      <line x1="80" y1="168" x2="-12" y2="48" stroke="#A67C45" stroke-width="1" opacity="0.4"/>
+      <line x1="80" y1="168" x2="172" y2="48" stroke="#A67C45" stroke-width="1" opacity="0.4"/>
+      <ellipse cx="62" cy="136" rx="18" ry="10" transform="rotate(-28 62 136)" fill="#A67C45" opacity="0.18" stroke="#A67C45" stroke-width="1.6"/>
+      <ellipse cx="42" cy="108" rx="18" ry="10" transform="rotate(-48 42 108)" fill="#A67C45" opacity="0.18" stroke="#A67C45" stroke-width="1.6"/>
+      <ellipse cx="26" cy="76" rx="17" ry="9.5" transform="rotate(-63 26 76)" fill="#A67C45" opacity="0.18" stroke="#A67C45" stroke-width="1.6"/>
+      <ellipse cx="98" cy="136" rx="18" ry="10" transform="rotate(28 98 136)" fill="#A67C45" opacity="0.18" stroke="#A67C45" stroke-width="1.6"/>
+      <ellipse cx="118" cy="108" rx="18" ry="10" transform="rotate(48 118 108)" fill="#A67C45" opacity="0.18" stroke="#A67C45" stroke-width="1.6"/>
+      <ellipse cx="134" cy="76" rx="17" ry="9.5" transform="rotate(63 134 76)" fill="#A67C45" opacity="0.18" stroke="#A67C45" stroke-width="1.6"/>
+      <path d="M68,174 Q80,186 92,174" fill="none" stroke="#A67C45" stroke-width="1.6"/>
+      <line x1="71" y1="180" x2="63" y2="194" stroke="#A67C45" stroke-width="1.2"/>
+      <line x1="89" y1="180" x2="97" y2="194" stroke="#A67C45" stroke-width="1.2"/>
+    </svg>
+    <p class="success-title">your application has been received.</p>
+    <p class="success-sub">we'll be in touch if you're a fit</p>
+  </div>
+
+</div>
+
+<script>
+  async function handleSubmit(e) {
+    e.preventDefault();
+    const form = document.getElementById('elysian-form');
+    const data = new FormData(form);
+    const btn = document.getElementById('submit-btn');
+    btn.textContent = 'Sending...';
+    btn.disabled = true;
+    try {
+      const res = await fetch('https://formspree.io/f/xyklwvny', {
+        method: 'POST',
+        body: data,
+        headers: { 'Accept': 'application/json' }
+      });
+      if (res.ok) {
+        document.getElementById('form-view').style.display = 'none';
+        const success = document.getElementById('success-view');
+        success.style.display = 'block';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        btn.textContent = 'Submit application';
+        btn.disabled = false;
+        alert('Something went wrong. Please try again.');
+      }
+    } catch(err) {
+      btn.textContent = 'Submit application';
+      btn.disabled = false;
+      alert('Something went wrong. Please try again.');
+    }
+  }
+</script>
+</body>
+</html>
