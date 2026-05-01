@@ -8,9 +8,9 @@
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
   :root {
-    --cream: #FAF6EF;
-    --gold: #A67C45;
-    --gold-light: #C9A96E;
+    --cream: #FAE9CA;
+    --gold: #8B6535;
+    --gold-light: #A67C45;
     --dark: #2C2418;
   }
   html { font-size: 18px; }
@@ -74,7 +74,9 @@
   .field input:focus, .field textarea:focus, .field select:focus {
     border-bottom-color: var(--gold);
   }
-  .field textarea { resize: none; height: 90px; line-height: 1.6; }
+  .field textarea { resize: none; height: 90px; line-height: 1.6; padding-right: 40px; }
+  .field textarea::-webkit-resizer { display: none; }
+  textarea { -webkit-appearance: none; appearance: none; }
   .select-wrap { position: relative; }
   .select-wrap::after {
     content: ''; position: absolute;
@@ -123,21 +125,21 @@
 
   <div class="header">
     <svg width="90" height="112" viewBox="0 0 160 200" xmlns="http://www.w3.org/2000/svg">
-      <line x1="80" y1="168" x2="-12" y2="48" stroke="#A67C45" stroke-width="1" opacity="0.4"/>
-      <line x1="80" y1="168" x2="172" y2="48" stroke="#A67C45" stroke-width="1" opacity="0.4"/>
-      <ellipse cx="62" cy="136" rx="18" ry="10" transform="rotate(-28 62 136)" fill="#A67C45" opacity="0.18" stroke="#A67C45" stroke-width="1.6"/>
-      <ellipse cx="42" cy="108" rx="18" ry="10" transform="rotate(-48 42 108)" fill="#A67C45" opacity="0.18" stroke="#A67C45" stroke-width="1.6"/>
-      <ellipse cx="26" cy="76" rx="17" ry="9.5" transform="rotate(-63 26 76)" fill="#A67C45" opacity="0.18" stroke="#A67C45" stroke-width="1.6"/>
-      <ellipse cx="16" cy="44" rx="16" ry="9" transform="rotate(-76 16 44)" fill="#A67C45" opacity="0.18" stroke="#A67C45" stroke-width="1.6"/>
-      <ellipse cx="10" cy="16" rx="14" ry="8" transform="rotate(-87 10 16)" fill="#A67C45" opacity="0.18" stroke="#A67C45" stroke-width="1.6"/>
-      <ellipse cx="98" cy="136" rx="18" ry="10" transform="rotate(28 98 136)" fill="#A67C45" opacity="0.18" stroke="#A67C45" stroke-width="1.6"/>
-      <ellipse cx="118" cy="108" rx="18" ry="10" transform="rotate(48 118 108)" fill="#A67C45" opacity="0.18" stroke="#A67C45" stroke-width="1.6"/>
-      <ellipse cx="134" cy="76" rx="17" ry="9.5" transform="rotate(63 134 76)" fill="#A67C45" opacity="0.18" stroke="#A67C45" stroke-width="1.6"/>
-      <ellipse cx="144" cy="44" rx="16" ry="9" transform="rotate(76 144 44)" fill="#A67C45" opacity="0.18" stroke="#A67C45" stroke-width="1.6"/>
-      <ellipse cx="150" cy="16" rx="14" ry="8" transform="rotate(87 150 16)" fill="#A67C45" opacity="0.18" stroke="#A67C45" stroke-width="1.6"/>
-      <path d="M68,174 Q80,186 92,174" fill="none" stroke="#A67C45" stroke-width="1.6"/>
-      <line x1="71" y1="180" x2="63" y2="194" stroke="#A67C45" stroke-width="1.2"/>
-      <line x1="89" y1="180" x2="97" y2="194" stroke="#A67C45" stroke-width="1.2"/>
+      <line x1="80" y1="168" x2="-12" y2="48" stroke="#8B6535" stroke-width="1" opacity="0.4"/>
+      <line x1="80" y1="168" x2="172" y2="48" stroke="#8B6535" stroke-width="1" opacity="0.4"/>
+      <ellipse cx="62" cy="136" rx="18" ry="10" transform="rotate(-28 62 136)" fill="#8B6535" opacity="0.18" stroke="#8B6535" stroke-width="1.6"/>
+      <ellipse cx="42" cy="108" rx="18" ry="10" transform="rotate(-48 42 108)" fill="#8B6535" opacity="0.18" stroke="#8B6535" stroke-width="1.6"/>
+      <ellipse cx="26" cy="76" rx="17" ry="9.5" transform="rotate(-63 26 76)" fill="#8B6535" opacity="0.18" stroke="#8B6535" stroke-width="1.6"/>
+      <ellipse cx="16" cy="44" rx="16" ry="9" transform="rotate(-76 16 44)" fill="#8B6535" opacity="0.18" stroke="#8B6535" stroke-width="1.6"/>
+      <ellipse cx="10" cy="16" rx="14" ry="8" transform="rotate(-87 10 16)" fill="#8B6535" opacity="0.18" stroke="#8B6535" stroke-width="1.6"/>
+      <ellipse cx="98" cy="136" rx="18" ry="10" transform="rotate(28 98 136)" fill="#8B6535" opacity="0.18" stroke="#8B6535" stroke-width="1.6"/>
+      <ellipse cx="118" cy="108" rx="18" ry="10" transform="rotate(48 118 108)" fill="#8B6535" opacity="0.18" stroke="#8B6535" stroke-width="1.6"/>
+      <ellipse cx="134" cy="76" rx="17" ry="9.5" transform="rotate(63 134 76)" fill="#8B6535" opacity="0.18" stroke="#8B6535" stroke-width="1.6"/>
+      <ellipse cx="144" cy="44" rx="16" ry="9" transform="rotate(76 144 44)" fill="#8B6535" opacity="0.18" stroke="#8B6535" stroke-width="1.6"/>
+      <ellipse cx="150" cy="16" rx="14" ry="8" transform="rotate(87 150 16)" fill="#8B6535" opacity="0.18" stroke="#8B6535" stroke-width="1.6"/>
+      <path d="M68,174 Q80,186 92,174" fill="none" stroke="#8B6535" stroke-width="1.6"/>
+      <line x1="71" y1="180" x2="63" y2="194" stroke="#8B6535" stroke-width="1.2"/>
+      <line x1="89" y1="180" x2="97" y2="194" stroke="#8B6535" stroke-width="1.2"/>
     </svg>
     <p class="brand-name">ELYSIAN</p>
     <div class="divider"></div>
@@ -205,17 +207,17 @@
 
   <div class="success" id="success-view">
     <svg width="70" height="88" viewBox="0 0 160 200" xmlns="http://www.w3.org/2000/svg">
-      <line x1="80" y1="168" x2="-12" y2="48" stroke="#A67C45" stroke-width="1" opacity="0.4"/>
-      <line x1="80" y1="168" x2="172" y2="48" stroke="#A67C45" stroke-width="1" opacity="0.4"/>
-      <ellipse cx="62" cy="136" rx="18" ry="10" transform="rotate(-28 62 136)" fill="#A67C45" opacity="0.18" stroke="#A67C45" stroke-width="1.6"/>
-      <ellipse cx="42" cy="108" rx="18" ry="10" transform="rotate(-48 42 108)" fill="#A67C45" opacity="0.18" stroke="#A67C45" stroke-width="1.6"/>
-      <ellipse cx="26" cy="76" rx="17" ry="9.5" transform="rotate(-63 26 76)" fill="#A67C45" opacity="0.18" stroke="#A67C45" stroke-width="1.6"/>
-      <ellipse cx="98" cy="136" rx="18" ry="10" transform="rotate(28 98 136)" fill="#A67C45" opacity="0.18" stroke="#A67C45" stroke-width="1.6"/>
-      <ellipse cx="118" cy="108" rx="18" ry="10" transform="rotate(48 118 108)" fill="#A67C45" opacity="0.18" stroke="#A67C45" stroke-width="1.6"/>
-      <ellipse cx="134" cy="76" rx="17" ry="9.5" transform="rotate(63 134 76)" fill="#A67C45" opacity="0.18" stroke="#A67C45" stroke-width="1.6"/>
-      <path d="M68,174 Q80,186 92,174" fill="none" stroke="#A67C45" stroke-width="1.6"/>
-      <line x1="71" y1="180" x2="63" y2="194" stroke="#A67C45" stroke-width="1.2"/>
-      <line x1="89" y1="180" x2="97" y2="194" stroke="#A67C45" stroke-width="1.2"/>
+      <line x1="80" y1="168" x2="-12" y2="48" stroke="#8B6535" stroke-width="1" opacity="0.4"/>
+      <line x1="80" y1="168" x2="172" y2="48" stroke="#8B6535" stroke-width="1" opacity="0.4"/>
+      <ellipse cx="62" cy="136" rx="18" ry="10" transform="rotate(-28 62 136)" fill="#8B6535" opacity="0.18" stroke="#8B6535" stroke-width="1.6"/>
+      <ellipse cx="42" cy="108" rx="18" ry="10" transform="rotate(-48 42 108)" fill="#8B6535" opacity="0.18" stroke="#8B6535" stroke-width="1.6"/>
+      <ellipse cx="26" cy="76" rx="17" ry="9.5" transform="rotate(-63 26 76)" fill="#8B6535" opacity="0.18" stroke="#8B6535" stroke-width="1.6"/>
+      <ellipse cx="98" cy="136" rx="18" ry="10" transform="rotate(28 98 136)" fill="#8B6535" opacity="0.18" stroke="#8B6535" stroke-width="1.6"/>
+      <ellipse cx="118" cy="108" rx="18" ry="10" transform="rotate(48 118 108)" fill="#8B6535" opacity="0.18" stroke="#8B6535" stroke-width="1.6"/>
+      <ellipse cx="134" cy="76" rx="17" ry="9.5" transform="rotate(63 134 76)" fill="#8B6535" opacity="0.18" stroke="#8B6535" stroke-width="1.6"/>
+      <path d="M68,174 Q80,186 92,174" fill="none" stroke="#8B6535" stroke-width="1.6"/>
+      <line x1="71" y1="180" x2="63" y2="194" stroke="#8B6535" stroke-width="1.2"/>
+      <line x1="89" y1="180" x2="97" y2="194" stroke="#8B6535" stroke-width="1.2"/>
     </svg>
     <p class="success-title">your application has been received.</p>
     <p class="success-sub">we'll be in touch if you're a fit</p>
