@@ -1,260 +1,794 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Elysian — Apply</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Montserrat:wght@200;300;400&display=swap" rel="stylesheet"/>
-<style>
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  :root {
-    --cream: #FAE9CA;
-    --gold: #8B6535;
-    --gold-light: #A67C45;
-    --dark: #2C2418;
-  }
-  html { font-size: 18px; }
-  body {
-    background: var(--cream);
-    color: var(--dark);
-    font-family: 'Montserrat', sans-serif;
-    min-height: 100vh;
-    display: flex;
-    align-items: flex-start;
-    justify-content: center;
-    padding: 72px 40px 120px;
-  }
-  .container { width: 100%; max-width: 680px; }
-  .header { text-align: center; margin-bottom: 64px; }
-  .header svg { display: block; margin: 0 auto 26px; }
-  .brand-name {
-    font-family: 'Montserrat', sans-serif;
-    font-weight: 300;
-    font-size: 13px;
-    letter-spacing: 0.65em;
-    color: var(--gold);
-    margin-bottom: 18px;
-  }
-  .divider {
-    width: 40px; height: 0.5px;
-    background: var(--gold); opacity: 0.35;
-    margin: 0 auto 36px;
-  }
-  .headline {
-    font-family: 'Cormorant Garamond', serif;
-    font-weight: 300; font-size: 32px;
-    color: var(--dark); line-height: 1.45; margin-bottom: 10px;
-  }
-  .subline {
-    font-size: 10px; letter-spacing: 0.3em;
-    color: var(--gold); opacity: 0.6; text-transform: uppercase;
-  }
-  .form { margin-top: 56px; }
-  .field { margin-bottom: 44px; }
-  .field label {
-    display: block;
-    font-size: 10px; font-weight: 400;
-    letter-spacing: 0.32em; color: var(--gold);
-    text-transform: uppercase; margin-bottom: 12px;
-  }
-  .field input,
-  .field textarea,
-  .field select {
-    width: 100%; background: transparent;
-    border: none; border-bottom: 0.5px solid var(--gold-light);
-    border-radius: 0; padding: 12px 0;
-    font-family: 'Cormorant Garamond', serif;
-    font-weight: 400; font-size: 21px;
-    color: var(--dark); outline: none;
-    transition: border-color 0.25s; -webkit-appearance: none;
-  }
-  .field input::placeholder, .field textarea::placeholder {
-    color: var(--gold-light); opacity: 0.5;
-  }
-  .field input:focus, .field textarea:focus, .field select:focus {
-    border-bottom-color: var(--gold);
-  }
-  .field textarea { resize: none; height: 90px; line-height: 1.6; padding-right: 40px; }
-  .field textarea::-webkit-resizer { display: none; }
-  textarea { -webkit-appearance: none; appearance: none; }
-  .select-wrap { position: relative; }
-  .select-wrap::after {
-    content: ''; position: absolute;
-    right: 6px; top: 16px; width: 8px; height: 8px;
-    border-right: 0.5px solid var(--gold);
-    border-bottom: 0.5px solid var(--gold);
-    transform: rotate(45deg); pointer-events: none;
-  }
-  .field select option { background: var(--cream); color: var(--dark); }
-  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; }
-  .submit-btn {
-    display: block; width: 100%; margin-top: 60px; padding: 20px 0;
-    background: transparent; border: 0.5px solid var(--gold);
-    font-family: 'Montserrat', sans-serif;
-    font-weight: 300; font-size: 11px; letter-spacing: 0.5em;
-    color: var(--gold); text-transform: uppercase; cursor: pointer;
-    transition: background 0.25s, color 0.25s;
-  }
-  .submit-btn:hover { background: var(--gold); color: var(--cream); }
-  .submit-btn:disabled { opacity: 0.5; cursor: default; }
-  .form-note {
-    text-align: center; margin-top: 20px;
-    font-size: 10px; letter-spacing: 0.2em;
-    color: var(--gold); opacity: 0.4;
-  }
-  .success { display: none; text-align: center; padding: 100px 0; }
-  .success svg { display: block; margin: 0 auto 36px; }
-  .success-title {
-    font-family: 'Cormorant Garamond', serif;
-    font-weight: 300; font-size: 28px;
-    color: var(--dark); margin-bottom: 16px; line-height: 1.5;
-  }
-  .success-sub {
-    font-size: 10px; letter-spacing: 0.28em;
-    color: var(--gold); opacity: 0.55; text-transform: uppercase;
-  }
-  @media (max-width: 600px) {
-    body { padding: 48px 24px 80px; }
-    .row { grid-template-columns: 1fr; gap: 0; }
-    .headline { font-size: 26px; }
-  }
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Elysian | Curated Experiences</title>
+  <meta name="description" content="Elysian is a curated community for wellness, culture, and social experiences." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0b08;
+      --bg-soft: #14120d;
+      --card: rgba(255, 255, 255, 0.075);
+      --card-strong: rgba(255, 255, 255, 0.12);
+      --text: #f8f2e8;
+      --muted: #b9ad9b;
+      --gold: #d6b46a;
+      --gold-soft: rgba(214, 180, 106, 0.18);
+      --border: rgba(255, 255, 255, 0.13);
+      --shadow: 0 30px 80px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at 20% 0%, rgba(214, 180, 106, 0.18), transparent 34%),
+        radial-gradient(circle at 85% 15%, rgba(255, 255, 255, 0.08), transparent 30%),
+        linear-gradient(180deg, #0b0b08 0%, #11100c 48%, #070706 100%);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .shell {
+      width: min(1120px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(18px);
+      background: rgba(11, 11, 8, 0.72);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .nav-inner {
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      font-family: "Playfair Display", serif;
+      letter-spacing: 0.22em;
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 999px;
+      padding: 13px 20px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      transition: transform 0.2s ease, border 0.2s ease, background 0.2s ease;
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background: var(--text);
+      color: #100f0b;
+    }
+
+    .btn-secondary {
+      border-color: var(--border);
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .hero {
+      padding: 96px 0 78px;
+      position: relative;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 42px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--gold);
+      background: var(--gold-soft);
+      border: 1px solid rgba(214, 180, 106, 0.28);
+      padding: 9px 13px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--gold);
+      box-shadow: 0 0 18px var(--gold);
+    }
+
+    h1 {
+      font-family: "Playfair Display", serif;
+      font-size: clamp(3.7rem, 8vw, 7.6rem);
+      line-height: 0.92;
+      letter-spacing: -0.05em;
+      max-width: 760px;
+    }
+
+    .hero-copy {
+      margin-top: 26px;
+      color: var(--muted);
+      font-size: clamp(1.05rem, 2vw, 1.24rem);
+      line-height: 1.75;
+      max-width: 650px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 34px;
+    }
+
+    .social-proof {
+      display: flex;
+      gap: 26px;
+      flex-wrap: wrap;
+      margin-top: 36px;
+      color: var(--muted);
+    }
+
+    .social-proof strong {
+      display: block;
+      color: var(--text);
+      font-size: 1.1rem;
+      margin-bottom: 4px;
+    }
+
+    .visual-card {
+      min-height: 560px;
+      border: 1px solid var(--border);
+      border-radius: 34px;
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.035)),
+        url('https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=1200&q=80') center/cover;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .visual-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 15%, rgba(0, 0, 0, 0.72) 100%);
+    }
+
+    .visual-note {
+      position: absolute;
+      z-index: 2;
+      left: 24px;
+      right: 24px;
+      bottom: 24px;
+      padding: 22px;
+      border-radius: 24px;
+      background: rgba(9, 9, 7, 0.68);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(16px);
+    }
+
+    .visual-note p {
+      color: var(--muted);
+      line-height: 1.6;
+      margin-top: 8px;
+    }
+
+    section {
+      padding: 78px 0;
+    }
+
+    .section-heading {
+      display: flex;
+      justify-content: space-between;
+      gap: 24px;
+      align-items: flex-end;
+      margin-bottom: 32px;
+    }
+
+    h2 {
+      font-family: "Playfair Display", serif;
+      font-size: clamp(2.3rem, 5vw, 4.3rem);
+      letter-spacing: -0.045em;
+      line-height: 1;
+      max-width: 760px;
+    }
+
+    .section-heading p,
+    .lead {
+      color: var(--muted);
+      line-height: 1.7;
+      max-width: 460px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .card {
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 24px;
+      background: var(--card);
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.18);
+      min-height: 260px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card:hover {
+      background: var(--card-strong);
+      transform: translateY(-3px);
+      transition: 0.25s ease;
+    }
+
+    .tag {
+      width: max-content;
+      color: var(--gold);
+      background: var(--gold-soft);
+      padding: 8px 11px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .card h3 {
+      font-size: 1.35rem;
+      margin: 22px 0 10px;
+    }
+
+    .card p {
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    .card small {
+      color: var(--muted);
+      margin-top: 28px;
+      display: block;
+    }
+
+    .split {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .panel {
+      border: 1px solid var(--border);
+      border-radius: 34px;
+      background: rgba(255, 255, 255, 0.065);
+      padding: 34px;
+    }
+
+    .principles {
+      display: grid;
+      gap: 14px;
+      margin-top: 28px;
+    }
+
+    .principle {
+      padding: 18px;
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+    }
+
+    .principle strong {
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .principle span {
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .apply-card {
+      background:
+        linear-gradient(135deg, rgba(214, 180, 106, 0.17), rgba(255, 255, 255, 0.055)),
+        rgba(255, 255, 255, 0.06);
+    }
+
+    form {
+      display: grid;
+      gap: 13px;
+      margin-top: 24px;
+    }
+
+    label {
+      color: var(--muted);
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+
+    input,
+    textarea,
+    select {
+      width: 100%;
+      margin-top: 7px;
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      color: var(--text);
+      border-radius: 16px;
+      padding: 14px 15px;
+      outline: none;
+      font: inherit;
+    }
+
+    textarea {
+      min-height: 96px;
+      resize: vertical;
+    }
+
+    input:focus,
+    textarea:focus,
+    select:focus {
+      border-color: rgba(214, 180, 106, 0.7);
+      box-shadow: 0 0 0 4px rgba(214, 180, 106, 0.12);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 13px;
+    }
+
+    .submit {
+      margin-top: 4px;
+      width: 100%;
+      border: none;
+    }
+
+    .success {
+      display: none;
+      margin-top: 16px;
+      color: #f8f2e8;
+      background: rgba(214, 180, 106, 0.13);
+      border: 1px solid rgba(214, 180, 106, 0.28);
+      padding: 14px 16px;
+      border-radius: 16px;
+      line-height: 1.5;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr 1fr;
+      gap: 16px;
+      min-height: 420px;
+    }
+
+    .photo {
+      border-radius: 30px;
+      border: 1px solid var(--border);
+      background-size: cover;
+      background-position: center;
+      min-height: 220px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .photo::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.5));
+    }
+
+    .photo:nth-child(1) {
+      grid-row: span 2;
+      background-image: url('https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=1000&q=80');
+    }
+
+    .photo:nth-child(2) {
+      background-image: url('https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=1000&q=80');
+    }
+
+    .photo:nth-child(3) {
+      grid-row: span 2;
+      background-image: url('https://images.unsplash.com/photo-1541534741688-6078c6bfb5c5?auto=format&fit=crop&w=1000&q=80');
+    }
+
+    .photo:nth-child(4) {
+      background-image: url('https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=1000&q=80');
+    }
+
+    .footer {
+      padding: 54px 0 42px;
+      color: var(--muted);
+      border-top: 1px solid rgba(255, 255, 255, 0.09);
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .mobile-only {
+      display: none;
+    }
+
+    @media (max-width: 880px) {
+      .nav-links a:not(.btn) {
+        display: none;
+      }
+
+      .hero {
+        padding: 68px 0 48px;
+      }
+
+      .hero-grid,
+      .split,
+      .cards,
+      .gallery {
+        grid-template-columns: 1fr;
+      }
+
+      .visual-card {
+        min-height: 460px;
+      }
+
+      .section-heading {
+        display: block;
+      }
+
+      .section-heading p {
+        margin-top: 18px;
+      }
+
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+
+      .photo:nth-child(1),
+      .photo:nth-child(3) {
+        grid-row: auto;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .shell {
+        width: min(100% - 24px, 1120px);
+      }
+
+      .nav-inner {
+        height: 68px;
+      }
+
+      .brand {
+        font-size: 0.88rem;
+      }
+
+      h1 {
+        font-size: 3.55rem;
+      }
+
+      .panel,
+      .card {
+        padding: 22px;
+      }
+
+      .hero-actions .btn {
+        width: 100%;
+      }
+    }
+  </style>
 </head>
 <body>
-<div class="container">
-
-  <div class="header">
-    <svg width="90" height="112" viewBox="0 0 160 200" xmlns="http://www.w3.org/2000/svg">
-      <line x1="80" y1="168" x2="-12" y2="48" stroke="#8B6535" stroke-width="1" opacity="0.4"/>
-      <line x1="80" y1="168" x2="172" y2="48" stroke="#8B6535" stroke-width="1" opacity="0.4"/>
-      <ellipse cx="62" cy="136" rx="18" ry="10" transform="rotate(-28 62 136)" fill="#8B6535" opacity="0.18" stroke="#8B6535" stroke-width="1.6"/>
-      <ellipse cx="42" cy="108" rx="18" ry="10" transform="rotate(-48 42 108)" fill="#8B6535" opacity="0.18" stroke="#8B6535" stroke-width="1.6"/>
-      <ellipse cx="26" cy="76" rx="17" ry="9.5" transform="rotate(-63 26 76)" fill="#8B6535" opacity="0.18" stroke="#8B6535" stroke-width="1.6"/>
-      <ellipse cx="16" cy="44" rx="16" ry="9" transform="rotate(-76 16 44)" fill="#8B6535" opacity="0.18" stroke="#8B6535" stroke-width="1.6"/>
-      <ellipse cx="10" cy="16" rx="14" ry="8" transform="rotate(-87 10 16)" fill="#8B6535" opacity="0.18" stroke="#8B6535" stroke-width="1.6"/>
-      <ellipse cx="98" cy="136" rx="18" ry="10" transform="rotate(28 98 136)" fill="#8B6535" opacity="0.18" stroke="#8B6535" stroke-width="1.6"/>
-      <ellipse cx="118" cy="108" rx="18" ry="10" transform="rotate(48 118 108)" fill="#8B6535" opacity="0.18" stroke="#8B6535" stroke-width="1.6"/>
-      <ellipse cx="134" cy="76" rx="17" ry="9.5" transform="rotate(63 134 76)" fill="#8B6535" opacity="0.18" stroke="#8B6535" stroke-width="1.6"/>
-      <ellipse cx="144" cy="44" rx="16" ry="9" transform="rotate(76 144 44)" fill="#8B6535" opacity="0.18" stroke="#8B6535" stroke-width="1.6"/>
-      <ellipse cx="150" cy="16" rx="14" ry="8" transform="rotate(87 150 16)" fill="#8B6535" opacity="0.18" stroke="#8B6535" stroke-width="1.6"/>
-      <path d="M68,174 Q80,186 92,174" fill="none" stroke="#8B6535" stroke-width="1.6"/>
-      <line x1="71" y1="180" x2="63" y2="194" stroke="#8B6535" stroke-width="1.2"/>
-      <line x1="89" y1="180" x2="97" y2="194" stroke="#8B6535" stroke-width="1.2"/>
-    </svg>
-    <p class="brand-name">ELYSIAN</p>
-    <div class="divider"></div>
-    <p class="headline">an invitation to the finer things.</p>
-    <p class="subline">membership is by application only</p>
-  </div>
-
-  <div id="form-view">
-    <form class="form" id="elysian-form" onsubmit="handleSubmit(event)">
-
-      <div class="field">
-        <label for="name">Full name</label>
-        <input type="text" id="name" name="name" placeholder="Your name" required/>
+  <nav class="nav">
+    <div class="shell nav-inner">
+      <a href="#top" class="brand">ELYSIAN</a>
+      <div class="nav-links">
+        <a href="#experiences">Experiences</a>
+        <a href="#membership">Membership</a>
+        <a href="#apply" class="btn btn-primary">Request Invite</a>
       </div>
+    </div>
+  </nav>
 
-      <div class="row">
-        <div class="field">
-          <label for="age">Age</label>
-          <input type="number" id="age" name="age" placeholder="—" min="18" max="100" required/>
+  <main id="top">
+    <section class="hero">
+      <div class="shell hero-grid">
+        <div>
+          <div class="eyebrow"><span class="dot"></span> Applications opening soon</div>
+          <h1>For the people who make plans worth keeping.</h1>
+          <p class="hero-copy">Elysian is a curated circle for movement, music, coffee, dinners, and weekends that feel a little harder to find. Built for people with taste, ambition, and the energy to actually show up.</p>
+          <div class="hero-actions">
+            <a href="#apply" class="btn btn-primary">Request an invite</a>
+            <a href="#experiences" class="btn btn-secondary">Explore the vibe</a>
+          </div>
+          <div class="social-proof">
+            <div><strong>01</strong>Small rooms, better energy</div>
+            <div><strong>02</strong>Wellness into nightlife</div>
+            <div><strong>03</strong>DMV first, elsewhere later</div>
+          </div>
         </div>
-        <div class="field">
-          <label for="city">City</label>
-          <input type="text" id="city" name="city" placeholder="ex. Washington, DC" required/>
+
+        <div class="visual-card" aria-label="Elysian community visual">
+          <div class="visual-note">
+            <strong>Not another event page.</strong>
+            <p>A third place for the ones who want Saturday morning runs, late-night music, and people who are actually doing something.</p>
+          </div>
         </div>
       </div>
+    </section>
 
-      <div class="field">
-        <label for="work">What do you do?</label>
-        <input type="text" id="work" name="work" placeholder="Your profession or pursuit" required/>
-      </div>
+    <section id="experiences">
+      <div class="shell">
+        <div class="section-heading">
+          <h2>The kind of plans people ask about later.</h2>
+          <p>Less “networking event.” More early runs, small classes, dinners that turn into friendships, and nights with the right room.</p>
+        </div>
 
-      <div class="field">
-        <label for="building">What are you building?</label>
-        <textarea id="building" name="building" placeholder="A business, a life, a vision — tell us." required></textarea>
-      </div>
+        <div class="cards">
+          <article class="card">
+            <div>
+              <span class="tag">Morning</span>
+              <h3>Run Club + Coffee</h3>
+              <p>Easy-paced community runs followed by coffee, matcha, and actual conversation.</p>
+            </div>
+            <small>Limited weekly drops</small>
+          </article>
 
-      <div class="field">
-        <label for="saturday">Describe your ideal Saturday</label>
-        <textarea id="saturday" name="saturday" placeholder="We want to know how you live." required></textarea>
-      </div>
+          <article class="card">
+            <div>
+              <span class="tag">Wellness</span>
+              <h3>Pilates, Yoga + Recovery</h3>
+              <p>Small-format classes with instructors, studios, and wellness partners that match the Elysian standard.</p>
+            </div>
+            <small>Member priority access</small>
+          </article>
 
-      <div class="field">
-        <label for="referral">How did you hear about Elysian?</label>
-        <div class="select-wrap">
-          <select id="referral" name="referral" required>
-            <option value="" disabled selected>— select —</option>
-            <option value="member">A member referred me</option>
-            <option value="instagram">Instagram</option>
-            <option value="word-of-mouth">Word of mouth</option>
-            <option value="other">Other</option>
-          </select>
+          <article class="card">
+            <div>
+              <span class="tag">Culture</span>
+              <h3>Pop-Up DJ Nights</h3>
+              <p>Low-key, high-taste socials with music, drinks, and a crowd that feels curated instead of random.</p>
+            </div>
+            <small>Invite-only releases</small>
+          </article>
+
+          <article class="card">
+            <div>
+              <span class="tag">Social</span>
+              <h3>Founder Dinners</h3>
+              <p>Intimate dinners for builders, creatives, consultants, athletes, and people doing interesting things.</p>
+            </div>
+            <small>Application-based</small>
+          </article>
+
+          <article class="card">
+            <div>
+              <span class="tag">Escape</span>
+              <h3>Weekend Trips</h3>
+              <p>Future retreats, ski weekends, beach houses, and wellness escapes designed around connection.</p>
+            </div>
+            <small>Coming later</small>
+          </article>
+
+          <article class="card">
+            <div>
+              <span class="tag">Access</span>
+              <h3>Partner Perks</h3>
+              <p>Preferred access and private offers from local studios, cafes, wellness brands, and lifestyle partners.</p>
+            </div>
+            <small>Launching with members</small>
+          </article>
         </div>
       </div>
+    </section>
 
-      <div class="field">
-        <label for="instagram">Instagram handle</label>
-        <input type="text" id="instagram" name="instagram" placeholder="@"/>
+    <section id="membership">
+      <div class="shell split">
+        <div class="panel">
+          <div class="eyebrow"><span class="dot"></span> The idea</div>
+          <h2>Designed to feel personal, not public.</h2>
+          <p class="lead" style="margin-top: 22px;">Elysian is intentionally built around smaller rooms, better introductions, and recurring faces. The goal is not to become the biggest event page. The goal is to become the place people feel lucky to be invited into.</p>
+        </div>
+
+        <div class="panel">
+          <h3 style="font-size: 1.7rem;">Membership principles</h3>
+          <div class="principles">
+            <div class="principle">
+              <strong>Curated, not closed off</strong>
+              <span>Applications help us protect the energy without making the community feel elitist.</span>
+            </div>
+            <div class="principle">
+              <strong>Movement before status</strong>
+              <span>The community starts with wellness, consistency, and shared experiences.</span>
+            </div>
+            <div class="principle">
+              <strong>Small rooms win</strong>
+              <span>Most events will stay intentionally limited so people can actually meet each other.</span>
+            </div>
+            <div class="principle">
+              <strong>Bring something to the table</strong>
+              <span>Members are builders, creatives, athletes, connectors, and people with momentum.</span>
+            </div>
+          </div>
+        </div>
       </div>
+    </section>
 
-      <button type="submit" class="submit-btn" id="submit-btn">Submit application</button>
-      <p class="form-note">we review every application personally</p>
+    <section>
+      <div class="shell">
+        <div class="section-heading">
+          <h2>The visual world of Elysian.</h2>
+          <p>Replace these with your own event photos as soon as you host the first run, class, or dinner. Real photos will make the brand feel alive.</p>
+        </div>
+        <div class="gallery" aria-label="Elysian lifestyle gallery">
+          <div class="photo"></div>
+          <div class="photo"></div>
+          <div class="photo"></div>
+          <div class="photo"></div>
+        </div>
+      </div>
+    </section>
 
-    </form>
-  </div>
+    <section id="apply">
+      <div class="shell split">
+        <div class="panel">
+          <div class="eyebrow"><span class="dot"></span> Request invite</div>
+          <h2>Apply to be part of the first circle.</h2>
+          <p class="lead" style="margin-top: 22px;">We are starting small. Tell us who you are, what you are into, and why Elysian feels like your kind of room.</p>
+          <div class="principles">
+            <div class="principle">
+              <strong>What happens after applying?</strong>
+              <span>You will be added to the waitlist and contacted when the first Elysian experiences open.</span>
+            </div>
+            <div class="principle">
+              <strong>Who is this for?</strong>
+              <span>People who value wellness, culture, ambition, taste, and real-life community.</span>
+            </div>
+          </div>
+        </div>
 
-  <div class="success" id="success-view">
-    <svg width="70" height="88" viewBox="0 0 160 200" xmlns="http://www.w3.org/2000/svg">
-      <line x1="80" y1="168" x2="-12" y2="48" stroke="#8B6535" stroke-width="1" opacity="0.4"/>
-      <line x1="80" y1="168" x2="172" y2="48" stroke="#8B6535" stroke-width="1" opacity="0.4"/>
-      <ellipse cx="62" cy="136" rx="18" ry="10" transform="rotate(-28 62 136)" fill="#8B6535" opacity="0.18" stroke="#8B6535" stroke-width="1.6"/>
-      <ellipse cx="42" cy="108" rx="18" ry="10" transform="rotate(-48 42 108)" fill="#8B6535" opacity="0.18" stroke="#8B6535" stroke-width="1.6"/>
-      <ellipse cx="26" cy="76" rx="17" ry="9.5" transform="rotate(-63 26 76)" fill="#8B6535" opacity="0.18" stroke="#8B6535" stroke-width="1.6"/>
-      <ellipse cx="98" cy="136" rx="18" ry="10" transform="rotate(28 98 136)" fill="#8B6535" opacity="0.18" stroke="#8B6535" stroke-width="1.6"/>
-      <ellipse cx="118" cy="108" rx="18" ry="10" transform="rotate(48 118 108)" fill="#8B6535" opacity="0.18" stroke="#8B6535" stroke-width="1.6"/>
-      <ellipse cx="134" cy="76" rx="17" ry="9.5" transform="rotate(63 134 76)" fill="#8B6535" opacity="0.18" stroke="#8B6535" stroke-width="1.6"/>
-      <path d="M68,174 Q80,186 92,174" fill="none" stroke="#8B6535" stroke-width="1.6"/>
-      <line x1="71" y1="180" x2="63" y2="194" stroke="#8B6535" stroke-width="1.2"/>
-      <line x1="89" y1="180" x2="97" y2="194" stroke="#8B6535" stroke-width="1.2"/>
-    </svg>
-    <p class="success-title">your application has been received.</p>
-    <p class="success-sub">we'll be in touch if you're a fit</p>
-  </div>
+        <div class="panel apply-card">
+          <h3 style="font-size: 1.7rem;">Application</h3>
+          <!-- Replace YOUR_FORMSPREE_ID below with your real Formspree endpoint, for example: https://formspree.io/f/abcdwxyz -->
+          <form id="applicationForm" action="https://formspree.io/f/YOUR_FORMSPREE_ID" method="POST">
+            <div class="form-row">
+              <label>Full name
+                <input required name="name" type="text" placeholder="Your name" />
+              </label>
+              <label>City
+                <input required name="city" type="text" placeholder="Arlington, Reston, DC..." />
+              </label>
+            </div>
 
-</div>
+            <div class="form-row">
+              <label>Instagram
+                <input required name="instagram" type="text" placeholder="@yourhandle" />
+              </label>
+              <label>What do you do?
+                <input name="work" type="text" placeholder="Consulting, founder, student..." />
+              </label>
+            </div>
 
-<script>
-  async function handleSubmit(e) {
-    e.preventDefault();
-    const form = document.getElementById('elysian-form');
-    const data = new FormData(form);
-    const btn = document.getElementById('submit-btn');
-    btn.textContent = 'Sending...';
-    btn.disabled = true;
-    try {
-      const res = await fetch('https://formspree.io/f/xyklwvny', {
-        method: 'POST',
-        body: data,
-        headers: { 'Accept': 'application/json' }
-      });
-      if (res.ok) {
-        document.getElementById('form-view').style.display = 'none';
-        const success = document.getElementById('success-view');
-        success.style.display = 'block';
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      } else {
-        btn.textContent = 'Submit application';
-        btn.disabled = false;
-        alert('Something went wrong. Please try again.');
+            <label>What are you into?
+              <select name="interest" required>
+                <option value="">Select one</option>
+                <option>Run clubs + coffee</option>
+                <option>Pilates / yoga / wellness</option>
+                <option>DJ nights + socials</option>
+                <option>Dinners + networking</option>
+                <option>All of it</option>
+              </select>
+            </label>
+
+            <label>What would you bring to Elysian?
+              <textarea name="bring" placeholder="Energy, connections, creativity, consistency, ideas..."></textarea>
+            </label>
+
+            <label>How did you hear about us?
+              <input name="source" type="text" placeholder="Instagram, friend, event, referral..." />
+            </label>
+
+            <button class="btn btn-primary submit" type="submit">Submit application</button>
+          </form>
+          <div class="success" id="successMessage">You are on the list. If it feels aligned, you will hear from us before the first drop.</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="shell footer-inner">
+      <div class="brand">ELYSIAN</div>
+      <div>Curated experiences for wellness, culture, and connection.</div>
+      <a href="https://www.instagram.com/" target="_blank" rel="noreferrer">Instagram</a>
+    </div>
+  </footer>
+
+  <script>
+    const form = document.getElementById('applicationForm');
+    const success = document.getElementById('successMessage');
+
+    form.addEventListener('submit', async function (event) {
+      event.preventDefault();
+
+      const formData = new FormData(form);
+
+      try {
+        const response = await fetch(form.action, {
+          method: 'POST',
+          body: formData,
+          headers: { Accept: 'application/json' }
+        });
+
+        if (response.ok) {
+          form.reset();
+          success.style.display = 'block';
+        } else {
+          alert('Something went wrong. Message us on Instagram instead.');
+        }
+      } catch (error) {
+        alert('Something went wrong. Message us on Instagram instead.');
       }
-    } catch(err) {
-      btn.textContent = 'Submit application';
-      btn.disabled = false;
-      alert('Something went wrong. Please try again.');
-    }
-  }
-</script>
+    });
+  </script>
 </body>
 </html>
